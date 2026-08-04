@@ -25,7 +25,7 @@ go get github.com/virexonfi/sdk
 | Category       | Feature                                      |
 |---------------|----------------------------------------------|
 | **Accounts**  | Create, get, and list shielded accounts with ZK-committed balances |
-| **Deposits**  | Deposit assets (USDC, USDT, EURC, SOL) with ZK proof receipts |
+| **Deposits**  | Deposit assets (USDC, USDT, EURC, ETH) with ZK proof receipts |
 | **Cards**     | Issue virtual/physical cards, freeze/unfreeze, get card details |
 | **Spending**  | Make merchant payments via card with real-time settlement |
 | **Agents**    | Deploy, pause, resume, stop autonomous TEE-guarded trading agents with 6 strategies |
@@ -43,7 +43,7 @@ go get github.com/virexonfi/sdk
 
 ### Core Types
 
-- **Assets**: `AssetUSDC` | `AssetUSDT` | `AssetEURC` | `AssetSOL`
+- **Assets**: `AssetUSDC` | `AssetUSDT` | `AssetEURC` | `AssetETH`
 - **Card Types**: `CardTypeVirtual` | `CardTypePhysical`
 - **Agent Strategies**: `StrategyDCA` | `StrategyGrid` | `StrategyYieldMaximizer` | `StrategyRiskParity` | `StrategyMomentum` | `StrategyMeanReversion`
 - **Intervals**: `Interval1h` | `Interval6h` | `Interval12h` | `Interval1d` | `Interval1w` | `Interval1m`
@@ -116,7 +116,7 @@ func main() {
     // ── Agents ───────────────────────────────────────
     agent, err := client.DeployAgent(ctx, account.ID, virexonfi.DeployAgentRequest{
         Strategy: virexonfi.StrategyDCA,
-        Asset:    virexonfi.AssetSOL,
+        Asset:    virexonfi.AssetETH,
         Amount:   100,
         Interval: virexonfi.Interval1d,
     })
@@ -129,7 +129,7 @@ func main() {
     // ── Swaps ────────────────────────────────────────
     swapReceipt, err := client.Swap(ctx, virexonfi.SwapRequest{
         From:     virexonfi.AssetUSDC,
-        To:       virexonfi.AssetSOL,
+        To:       virexonfi.AssetETH,
         Amount:   500,
         Slippage: virexonfi.IntPtr(50),   // basis points (0.5%)
     })
